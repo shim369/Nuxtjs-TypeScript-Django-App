@@ -35,7 +35,7 @@ DEBUG = env.bool('DEBUG')
 #     'https://nuxt-django-portfolio.vercel.app',
 # ]
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['127.0.0.1','nuxt-django-api.com']
 
 USER_CREATE_PASSWORD_RETYPE = False
 
@@ -54,6 +54,10 @@ INSTALLED_APPS = [
     'corsheaders',
     'portfolio_app',
     'django_summernote',
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://nuxt-django-api.com',
 ]
 
 CORS_ALLOW_ALL_ORIGINS = True
