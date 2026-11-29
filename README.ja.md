@@ -2,7 +2,9 @@
 
 [English](README.md) | **日本語**
 
-![スクリーンショット](docs/screenshot.png)
+| トップページ | 「Django」で絞り込んだ制作物の一覧 |
+|---|---|
+| ![トップページ](docs/screenshot-home.png) | ![Djangoで絞り込んだ一覧](docs/screenshot-projects-django.png) |
 
 Nuxt 3(TypeScript・Tailwind CSS)のフロントエンドと、Django REST Framework の API で作ったポートフォリオサイトです。
 制作物とスキルは Django の管理画面で管理し、サイトではキーワード検索とスキルでの絞り込みができる一覧として表示します。

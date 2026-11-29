@@ -2,7 +2,9 @@
 
 **English** | [日本語](README.ja.md)
 
-![Screenshot](docs/screenshot.png)
+| Top page | Projects filtered by "Django" |
+|---|---|
+| ![Top page](docs/screenshot-home.png) | ![Projects filtered by Django](docs/screenshot-projects-django.png) |
 
 A portfolio site with a Nuxt 3 (TypeScript, Tailwind CSS) frontend and a Django REST Framework API.
 Projects and skills are managed in the Django admin, and the site lists them with keyword search and skill filters.
