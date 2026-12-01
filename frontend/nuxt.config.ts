@@ -11,6 +11,13 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: 'ja'
       },
+      meta: [
+        { name: 'theme-color', content: '#0a0a0a' }
+      ],
+      script: [
+        // スクロール出現アニメーション用。JS が無効なら .reveal 要素はそのまま表示される
+        { innerHTML: "document.documentElement.classList.add('js')", tagPosition: 'head' }
+      ]
     },
   },
   devtools: { enabled: true },
@@ -23,9 +30,12 @@ export default defineNuxtConfig({
   },
   googleFonts: {
     families: {
-      Lato: [300],
-      'Lilita+One': true,
-    }
+      'Instrument Serif': { wght: [400], ital: [400] },
+      Inter: [300, 400, 500, 600],
+      'JetBrains Mono': [400, 500],
+      'Noto Sans JP': [400, 500, 700],
+    },
+    display: 'swap',
   },
   modules: [
     '@nuxt/image',
