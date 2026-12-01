@@ -51,7 +51,7 @@ watch(() => route.fullPath, () => {
 </script>
 
 <template>
-    <header :class="{ scrolled }">
+    <header :class="{ scrolled, 'menu-open': isOpen }">
         <NuxtLink to="/" class="logo" aria-label="トップへ"><b>Shinpei Ohtani</b><small>&copy; {{ year }}</small></NuxtLink>
 
         <nav class="pc-nav" aria-label="メインナビゲーション">

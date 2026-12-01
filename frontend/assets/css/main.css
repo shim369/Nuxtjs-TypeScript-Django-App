@@ -56,6 +56,8 @@ header.scrolled{padding:16px 48px;background:rgba(10,10,10,.75);backdrop-filter:
 .burger.open span:nth-child(1){top:22px;transform:rotate(45deg)}
 .burger.open span:nth-child(2){opacity:0}
 .burger.open span:nth-child(3){top:22px;transform:rotate(-45deg)}
+/* backdrop-filter があると fixed の .sp-nav がヘッダー基準になり背景が全画面に広がらないため、メニュー表示中は外す */
+header.menu-open{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:transparent}
 .sp-nav{position:fixed;inset:0;z-index:1000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:rgba(10,10,10,.98);opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
 .sp-nav.open{opacity:1;pointer-events:auto}
 .sp-nav a{font-family:var(--serif);font-style:italic;font-size:4rem;line-height:1;transform:translateY(16px);opacity:0;transition:all .7s var(--ease)}
