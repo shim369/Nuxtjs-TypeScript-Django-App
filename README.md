@@ -2,17 +2,17 @@
 
 **English** | [日本語](README.ja.md)
 
-| Top page | Projects filtered by "Django" |
+| Top page | Latest projects |
 |---|---|
-| ![Top page](docs/screenshot-home.png) | ![Projects filtered by Django](docs/screenshot-projects-django.png) |
+| ![Top page](docs/screenshot-home.png) | ![Latest projects](docs/screenshot-works.png) |
 
-A portfolio site with a Nuxt 3 (TypeScript, Tailwind CSS) frontend and a Django REST Framework API.
+A portfolio site with a Nuxt 3 (TypeScript) frontend and a Django REST Framework API.
 Projects and skills are managed in the Django admin, and the site lists them with keyword search and skill filters.
 The frontend and backend live together in this repository under `frontend/` and `backend/`.
 
 | | Stack |
 |---|---|
-| frontend | Nuxt 3 (SSR) / Vue 3 / TypeScript / Tailwind CSS / Nuxt Image / axios |
+| frontend | Nuxt 3 (SSR) / Vue 3 / TypeScript / Nuxt Image / axios |
 | backend | Django 5 / Django REST Framework / djoser (token auth) / django-summernote / PostgreSQL |
 | Deployment | Vercel (frontend) / gunicorn (backend) |
 

@@ -2,17 +2,17 @@
 
 [English](README.md) | **日本語**
 
-| トップページ | 「Django」で絞り込んだ制作物の一覧 |
+| トップページ | 最新の制作物 |
 |---|---|
-| ![トップページ](docs/screenshot-home.png) | ![Djangoで絞り込んだ一覧](docs/screenshot-projects-django.png) |
+| ![トップページ](docs/screenshot-home.png) | ![最新の制作物](docs/screenshot-works.png) |
 
-Nuxt 3(TypeScript・Tailwind CSS)のフロントエンドと、Django REST Framework の API で作ったポートフォリオサイトです。
+Nuxt 3(TypeScript)のフロントエンドと、Django REST Framework の API で作ったポートフォリオサイトです。
 制作物とスキルは Django の管理画面で管理し、サイトではキーワード検索とスキルでの絞り込みができる一覧として表示します。
 1つのリポジトリに `frontend/` と `backend/` を置いています。
 
 | | 技術 |
 |---|---|
-| frontend | Nuxt 3(SSR)/ Vue 3 / TypeScript / Tailwind CSS / Nuxt Image / axios |
+| frontend | Nuxt 3(SSR)/ Vue 3 / TypeScript / Nuxt Image / axios |
 | backend | Django 5 / Django REST Framework / djoser(トークン認証)/ django-summernote / PostgreSQL |
 | デプロイ | Vercel(frontend)/ gunicorn(backend) |
 
