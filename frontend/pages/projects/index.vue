@@ -4,87 +4,95 @@ import type { Portfolio, Skill } from '@/types/portfolio';
 
 const config = useRuntimeConfig();
 const apiUrl = config.public.API_BASE_URL;
-let queryRef = ref('')
-let query = ''
+
+const query = ref('');
+const queryRef = ref('');
+const projectsSkills = ref<Skill[]>([]);
+const selectedSkills = ref<number[]>([]);
+const selectedSkillsRef = computed(() => selectedSkills.value.join(','));
+const projects = ref<Portfolio[]>([]);
+const loading = ref(true);
 
 function performSearch() {
-    queryRef.value = query
+    queryRef.value = query.value.trim();
 }
 
-let projectsSkills = ref<Skill[]>([]);
-let selectedSkillsRef = ref('')
-let selectedSkills = ref<number[]>([]);
+function toggleSkill(id: number) {
+    const index = selectedSkills.value.indexOf(id);
+    if (index === -1) {
+        selectedSkills.value.push(id);
+    } else {
+        selectedSkills.value.splice(index, 1);
+    }
+}
+
+function clearSkills() {
+    selectedSkills.value = [];
+}
 
 const fetchProjectsSkills = async () => {
     try {
-        const response = await axios.get<Skill[]>(`${apiUrl}/api/v1/projects/skills/`)
+        const response = await axios.get<Skill[]>(`${apiUrl}/api/v1/projects/skills/`);
         projectsSkills.value = response.data;
     } catch (error) {
-        console.error('Error fetching projects:', error);
+        console.error('Error fetching skills:', error);
     }
 };
 
-function toggleSkill(id: number) {
-    const index = selectedSkills.value.indexOf(id)
-
-    if (index === -1) {
-        selectedSkills.value.push(id)
-    } else {
-        selectedSkills.value.splice(index, 1)
-    }
-
-    selectedSkillsRef.value = selectedSkills.value.join(',')
-}
-
-let projects = ref<Portfolio[]>([]);
-
 watchEffect(async () => {
+    const params = { query: queryRef.value, skills: selectedSkillsRef.value };
+    loading.value = true;
     try {
-        const response = await axios.get<Portfolio[]>(`${apiUrl}/api/v1/projects/`, {
-            params: { query: queryRef.value, skills: selectedSkillsRef.value }
-        });
+        const response = await axios.get<Portfolio[]>(`${apiUrl}/api/v1/projects/`, { params });
         projects.value = response.data;
     } catch (error) {
         console.error('Error fetching projects:', error);
+    } finally {
+        loading.value = false;
     }
 });
 
 onMounted(fetchProjectsSkills);
 
 useSeoMeta({
-    title: 'Projects | My Portfolio',
-    description: 'Projects page'
-})
+    title: 'Projects | Shinpei Ohtani',
+    description: 'Shinpei Ohtani の制作物一覧。キーワードと技術で絞り込めます。'
+});
 </script>
 
 <template>
-    <UnderTitle under_h1="Projects" />
-    <div class="grid md:grid-cols-4 gap-5 px-5 py-10 md:p-10">
-        <aside class="md:col-span-1 p-5">
-            <div class="flex space-x-4 mb-10">
-                <input v-model="query" type="search" name="search" placeholder="Find project"
-                    class="w-full px-6 py-4 text-black outline-none">
-                <button class="btn-red-search" v-on:click="performSearch" aria-label="検索ボタン">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="w-6 h-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                    </svg>
-                </button>
+    <UnderTitle eyebrow="Projects" title="All" em="projects"
+        lead="これまでに制作したWebサイト・アプリケーションの一覧です。キーワードや技術で絞り込めます。" />
+
+    <section class="list-section">
+        <div class="wrap">
+            <div class="filter">
+                <form role="search" @submit.prevent="performSearch">
+                    <p class="filter-label">Search</p>
+                    <div class="search">
+                        <input v-model="query" type="search" name="search" placeholder="Find project" aria-label="プロジェクトを検索">
+                        <button type="submit" aria-label="検索ボタン">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+                <div>
+                    <p class="filter-label">Filter by skill</p>
+                    <div class="tags">
+                        <button type="button" class="tag" :aria-pressed="selectedSkills.length === 0" @click="clearSkills">All</button>
+                        <button v-for="skill in projectsSkills" :key="skill.id" type="button" class="tag"
+                            :aria-pressed="selectedSkills.includes(skill.id)" @click="toggleSkill(skill.id)">{{ skill.title }}</button>
+                    </div>
+                </div>
             </div>
-            <h2 class="h2-title">Skills</h2>
-            <div class="mt-6 space-y-4">
-                <p v-for="skill in projectsSkills" v-bind:key="skill.id" v-on:click="toggleSkill(skill.id)"
-                    class="group flex items-center py-4 px-6 text-white cursor-pointer transition-all duration-400 hover:bg-gray-400 hover:text-black"
-                    v-bind:class="{ 'bg-gray-500': selectedSkills.includes(skill.id) }">
-                    <span class="group-hover:ml-1 group-hover:mr-1 text-sm mr-2 flex transition-all duration-400">&#9655;</span>{{ skill.title }}
-                </p>
-            </div>
-        </aside>
-        <main class="md:col-span-3">
-            <ul class="space-y-4">
-                <Project v-for="project in projects" v-bind:key="project.id" v-bind:project="project" />
+
+            <p class="count" aria-live="polite">{{ loading ? 'Loading…' : `${projects.length} projects` }}</p>
+            <ul class="works-grid">
+                <li v-if="!loading && !projects.length" class="empty">該当するプロジェクトはありません</li>
+                <Project v-for="(project, i) in projects" :key="project.id" :project="project" :index="i" />
             </ul>
-        </main>
-    </div>
+        </div>
+    </section>
 </template>
