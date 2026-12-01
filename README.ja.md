@@ -2,18 +2,21 @@
 
 [English](README.md) | **日本語**
 
+サイト: https://nuxt-django-portfolio.vercel.app
+
 | トップページ | 最新の制作物 |
 |---|---|
 | ![トップページ](docs/screenshot-home.png) | ![最新の制作物](docs/screenshot-works.png) |
 
 Nuxt 3(TypeScript)のフロントエンドと、Django REST Framework の API で作ったポートフォリオサイトです。
 制作物とスキルは Django の管理画面で管理し、サイトではキーワード検索とスキルでの絞り込みができる一覧として表示します。
+`API_BASE_URL` を設定していないときや API に届かないときは、`frontend/data/projects.ts` の固定データを表示するので、frontend だけでも動きます。
 1つのリポジトリに `frontend/` と `backend/` を置いています。
 
 | | 技術 |
 |---|---|
-| frontend | Nuxt 3(SSR)/ Vue 3 / TypeScript / Nuxt Image / axios |
-| backend | Django 5 / Django REST Framework / djoser(トークン認証)/ django-summernote / PostgreSQL |
+| frontend | Nuxt 3(SSR)/ Vue 3 / TypeScript |
+| backend | Python 3.15(uv)/ Django 6 / Django REST Framework / djoser(トークン認証)/ django-summernote / PostgreSQL |
 | デプロイ | Vercel(frontend)/ gunicorn(backend) |
 
 ## ページ(frontend)
@@ -22,7 +25,7 @@ Nuxt 3(TypeScript)のフロントエンドと、Django REST Framework の API �
 |---|---|
 | `/` | プロフィールと最新の制作物 |
 | `/projects` | 制作物の一覧(キーワード検索・スキルで絞り込み) |
-| `/projects/[id]` | 制作物の詳細(フロントエンド・バックエンドの技術、説明、デモと GitHub へのリンク) |
+| `/projects/[id]` | 制作物の詳細(技術、説明、サイトと GitHub へのリンク。API のときはフロントエンド・バックエンドの技術と本文も表示)。ID は Django の ID(数字)、固定データのときは名前 |
 
 ## API(backend)
 
@@ -39,17 +42,19 @@ Nuxt 3(TypeScript)のフロントエンドと、Django REST Framework の API �
 
 ### backend
 
-PostgreSQL にデータベースを作り、`backend/.env.example` を `backend/.env` にコピーして値を書きます。
+[uv](https://docs.astral.sh/uv/) を使います。`.python-version` の Python(3.15)と `uv.lock` のパッケージを uv が入れます。
+PostgreSQL にデータベースを作り、`backend/.env.example` を `backend/.env` にコピーして値を書きます。設置するときは、そのドメインを `ALLOWED_HOSTS` と `CSRF_TRUSTED_ORIGINS` に足します。
 
 ```bash
 cd backend
-python -m venv venv
-source venv/bin/activate   # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py superuser   # .env の SUPERUSER_* から管理ユーザーを作る
-python manage.py runserver   # http://127.0.0.1:8000
+uv sync
+uv run python manage.py migrate
+uv run python manage.py superuser   # .env の SUPERUSER_* から管理ユーザーを作る
+uv run python manage.py runserver   # http://127.0.0.1:8000
 ```
+
+本番では `uv run python manage.py collectstatic --noinput` のあと `uv run gunicorn portfolio_pj.wsgi` で起動します。
+`requirements.txt` が必要な設置先では `uv export --no-hashes --format requirements-txt > requirements.txt` で作れます。
 
 `http://127.0.0.1:8000/admin/` からスキルと制作物を追加します。
 
@@ -57,10 +62,19 @@ python manage.py runserver   # http://127.0.0.1:8000
 
 ```bash
 cd frontend
-echo "API_BASE_URL=http://127.0.0.1:8000" > .env
+echo "API_BASE_URL=http://127.0.0.1:8000" > .env   # 省略すると固定データを表示
 yarn install
 yarn dev   # http://localhost:3000
 ```
+
+API に届かないときに表示する固定データは `frontend/data/projects.ts`、そのスクリーンショットは `frontend/public/works/` にあります。
+
+## デプロイ
+
+| | 設定 |
+|---|---|
+| frontend(Vercel) | Root Directory は `frontend`。`API_BASE_URL` に backend の URL を設定する。ビルド時に読み込むので、変えたら再デプロイする |
+| backend | Python と PostgreSQL が使えるサーバーで gunicorn で動かす。設置したドメインを `.env` の `ALLOWED_HOSTS` と `CSRF_TRUSTED_ORIGINS` に足す |
 
 ## 履歴について
 

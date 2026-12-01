@@ -2,18 +2,21 @@
 
 **English** | [日本語](README.ja.md)
 
+Site: https://nuxt-django-portfolio.vercel.app
+
 | Top page | Latest projects |
 |---|---|
 | ![Top page](docs/screenshot-home.png) | ![Latest projects](docs/screenshot-works.png) |
 
 A portfolio site with a Nuxt 3 (TypeScript) frontend and a Django REST Framework API.
 Projects and skills are managed in the Django admin, and the site lists them with keyword search and skill filters.
+When `API_BASE_URL` is not set, or the API cannot be reached, the site shows the fixed data in `frontend/data/projects.ts` instead, so the frontend also runs on its own.
 The frontend and backend live together in this repository under `frontend/` and `backend/`.
 
 | | Stack |
 |---|---|
-| frontend | Nuxt 3 (SSR) / Vue 3 / TypeScript / Nuxt Image / axios |
-| backend | Django 5 / Django REST Framework / djoser (token auth) / django-summernote / PostgreSQL |
+| frontend | Nuxt 3 (SSR) / Vue 3 / TypeScript |
+| backend | Python 3.15 (uv) / Django 6 / Django REST Framework / djoser (token auth) / django-summernote / PostgreSQL |
 | Deployment | Vercel (frontend) / gunicorn (backend) |
 
 ## Pages (frontend)
@@ -22,7 +25,7 @@ The frontend and backend live together in this repository under `frontend/` and 
 |---|---|
 | `/` | Profile and the newest projects |
 | `/projects` | Project list with keyword search and skill filters |
-| `/projects/[id]` | Project detail: frontend / backend stack, description, demo and GitHub links |
+| `/projects/[id]` | Project detail: stack, description, site and GitHub links. With the API it also shows the frontend / backend stack and the body text. The ID is the Django ID (a number), or a slug for the fixed data |
 
 ## API (backend)
 
@@ -39,17 +42,19 @@ Projects (title, description, images, demo and GitHub links, stack, rich-text co
 
 ### backend
 
-Create a PostgreSQL database, then copy `backend/.env.example` to `backend/.env` and fill in the values.
+Requires [uv](https://docs.astral.sh/uv/). uv installs the Python version in `.python-version` (3.15) and the packages from `uv.lock`.
+Create a PostgreSQL database, then copy `backend/.env.example` to `backend/.env` and fill in the values. When you deploy, add the domain to `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`.
 
 ```bash
 cd backend
-python -m venv venv
-source venv/bin/activate   # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py superuser   # creates the admin user from SUPERUSER_* in .env
-python manage.py runserver   # http://127.0.0.1:8000
+uv sync
+uv run python manage.py migrate
+uv run python manage.py superuser   # creates the admin user from SUPERUSER_* in .env
+uv run python manage.py runserver   # http://127.0.0.1:8000
 ```
+
+In production, run `uv run python manage.py collectstatic --noinput` and start it with `uv run gunicorn portfolio_pj.wsgi`.
+If your host needs a `requirements.txt`, generate one with `uv export --no-hashes --format requirements-txt > requirements.txt`.
 
 Add skills and projects at `http://127.0.0.1:8000/admin/`.
 
@@ -57,10 +62,19 @@ Add skills and projects at `http://127.0.0.1:8000/admin/`.
 
 ```bash
 cd frontend
-echo "API_BASE_URL=http://127.0.0.1:8000" > .env
+echo "API_BASE_URL=http://127.0.0.1:8000" > .env   # optional: without it, the fixed data is shown
 yarn install
 yarn dev   # http://localhost:3000
 ```
+
+The fixed data (used when the API is unavailable) is in `frontend/data/projects.ts`, and its screenshots are in `frontend/public/works/`.
+
+## Deployment
+
+| | Settings |
+|---|---|
+| frontend (Vercel) | Root Directory `frontend`. Set `API_BASE_URL` to the backend URL. It is read at build time, so redeploy after you change it |
+| backend | Run with gunicorn on any host that has Python and PostgreSQL. Add the frontend-facing domain to `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` in `.env` |
 
 ## History
 
