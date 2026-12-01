@@ -1,26 +1,20 @@
 <script setup lang="ts">
-import axios from 'axios';
-import type { Portfolio, Skill } from '@/types/portfolio';
-
-const config = useRuntimeConfig();
-const apiUrl = config.public.API_BASE_URL;
+const { projects } = await useProjects();
+// 絞り込みボタン。データに出てくる順で重複なし
+const skills = computed(() => [...new Set(projects.value.map((p) => p.skill))]);
 
 const query = ref('');
-const queryRef = ref('');
-const projectsSkills = ref<Skill[]>([]);
-const selectedSkills = ref<number[]>([]);
-const selectedSkillsRef = computed(() => selectedSkills.value.join(','));
-const projects = ref<Portfolio[]>([]);
-const loading = ref(true);
+const appliedQuery = ref('');
+const selectedSkills = ref<string[]>([]);
 
 function performSearch() {
-    queryRef.value = query.value.trim();
+    appliedQuery.value = query.value.trim().toLowerCase();
 }
 
-function toggleSkill(id: number) {
-    const index = selectedSkills.value.indexOf(id);
+function toggleSkill(skill: string) {
+    const index = selectedSkills.value.indexOf(skill);
     if (index === -1) {
-        selectedSkills.value.push(id);
+        selectedSkills.value.push(skill);
     } else {
         selectedSkills.value.splice(index, 1);
     }
@@ -30,29 +24,15 @@ function clearSkills() {
     selectedSkills.value = [];
 }
 
-const fetchProjectsSkills = async () => {
-    try {
-        const response = await axios.get<Skill[]>(`${apiUrl}/api/v1/projects/skills/`);
-        projectsSkills.value = response.data;
-    } catch (error) {
-        console.error('Error fetching skills:', error);
-    }
-};
-
-watchEffect(async () => {
-    const params = { query: queryRef.value, skills: selectedSkillsRef.value };
-    loading.value = true;
-    try {
-        const response = await axios.get<Portfolio[]>(`${apiUrl}/api/v1/projects/`, { params });
-        projects.value = response.data;
-    } catch (error) {
-        console.error('Error fetching projects:', error);
-    } finally {
-        loading.value = false;
-    }
+// 検索ボックスを空にしたら（× ボタンを含む）すぐ全件に戻す
+watch(query, (value) => {
+    if (!value.trim()) appliedQuery.value = '';
 });
 
-onMounted(fetchProjectsSkills);
+const filtered = computed(() => projects.value.filter((p) =>
+    p.title.toLowerCase().includes(appliedQuery.value)
+    && (selectedSkills.value.length === 0 || selectedSkills.value.includes(p.skill))
+));
 
 useSeoMeta({
     title: 'Projects | Shinpei Ohtani',
@@ -82,16 +62,16 @@ useSeoMeta({
                     <p class="filter-label">Filter by skill</p>
                     <div class="tags">
                         <button type="button" class="tag" :aria-pressed="selectedSkills.length === 0" @click="clearSkills">All</button>
-                        <button v-for="skill in projectsSkills" :key="skill.id" type="button" class="tag"
-                            :aria-pressed="selectedSkills.includes(skill.id)" @click="toggleSkill(skill.id)">{{ skill.title }}</button>
+                        <button v-for="skill in skills" :key="skill" type="button" class="tag"
+                            :aria-pressed="selectedSkills.includes(skill)" @click="toggleSkill(skill)">{{ skill }}</button>
                     </div>
                 </div>
             </div>
 
-            <p class="count" aria-live="polite">{{ loading ? 'Loading…' : `${projects.length} projects` }}</p>
+            <p class="count" aria-live="polite">{{ filtered.length }} projects</p>
             <ul class="works-grid">
-                <li v-if="!loading && !projects.length" class="empty">該当するプロジェクトはありません</li>
-                <Project v-for="(project, i) in projects" :key="project.id" :project="project" :index="i" />
+                <li v-if="!filtered.length" class="empty">該当するプロジェクトはありません</li>
+                <Project v-for="(project, i) in filtered" :key="project.id" :project="project" :index="i" />
             </ul>
         </div>
     </section>

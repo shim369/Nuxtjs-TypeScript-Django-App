@@ -3,7 +3,8 @@ export default defineNuxtConfig({
   ssr: true,
   runtimeConfig: {
     public: {
-      API_BASE_URL: process.env.API_BASE_URL
+      // Django API の URL（例: https://api.example.com）。未設定や接続できないときは固定データを表示する
+      apiBaseUrl: process.env.API_BASE_URL || ''
     }
   },
   app: {
@@ -38,10 +39,6 @@ export default defineNuxtConfig({
     display: 'swap',
   },
   modules: [
-    '@nuxt/image',
     '@nuxtjs/google-fonts',
   ],
-  image: {
-    format: ['webp']
-  }
 })

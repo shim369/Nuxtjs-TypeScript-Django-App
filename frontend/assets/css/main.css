@@ -212,7 +212,7 @@ footer{border-top:1px solid var(--line)}
 .page-hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.6rem,10vw,10rem);line-height:.9;letter-spacing:-.02em;margin-top:28px;word-break:break-word}
 .page-hero h1 em{font-style:italic;color:var(--mute)}
 .page-hero .lead{max-width:56ch;margin-top:32px;font-size:15px;line-height:1.9;color:rgba(236,235,229,.7)}
-.back{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);transition:color .3s}
+.back{display:flex;width:max-content;align-items:center;gap:10px;margin-bottom:28px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);transition:color .3s}
 .back:hover{color:var(--paper)}
 
 /* 一覧ページ */
@@ -232,8 +232,6 @@ footer{border-top:1px solid var(--line)}
 .tag[aria-pressed="true"]{background:var(--paper);border-color:var(--paper);color:var(--ink)}
 .count{margin-bottom:32px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
 .empty{grid-column:1/-1;padding:64px 0;border-block:1px solid var(--line);text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--mute)}
-.empty.loading{animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.4}}
 
 /* 詳細ページ */
 .detail{padding:96px 0 144px}

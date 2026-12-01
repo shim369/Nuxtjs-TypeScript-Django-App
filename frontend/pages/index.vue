@@ -1,25 +1,6 @@
 <script setup lang="ts">
-import axios from 'axios';
-import type { Portfolio } from '@/types/portfolio';
-
-const config = useRuntimeConfig();
-const apiUrl = config.public.API_BASE_URL;
-const projects = ref<Portfolio[]>([]);
-const loading = ref(true);
+const { projects } = await useProjects('newest');
 const year = new Date().getFullYear();
-
-const fetchProjects = async () => {
-    try {
-        const response = await axios.get<Portfolio[]>(`${apiUrl}/api/v1/projects/newest/`);
-        projects.value = response.data;
-    } catch (error) {
-        console.error('Error fetching projects:', error);
-    } finally {
-        loading.value = false;
-    }
-};
-
-onMounted(fetchProjects);
 
 const stats = [
     { value: '2013', label: 'Web制作を始めた年' },
@@ -137,8 +118,6 @@ useSeoMeta({
                 <NuxtLink v-reveal to="/projects" class="btn btn-ghost reveal" style="--d:160ms">すべて見る <span class="arrow">→</span></NuxtLink>
             </div>
             <ul class="works-grid">
-                <li v-if="loading" class="empty loading">Loading projects…</li>
-                <li v-else-if="!projects.length" class="empty">No projects yet</li>
                 <Project v-for="(project, i) in projects" :key="project.id" :project="project" :index="i" :featured="i === 0" />
             </ul>
         </div>

@@ -1,67 +1,47 @@
 <script setup lang="ts">
-import axios from 'axios';
-import type { Portfolio } from '@/types/portfolio';
-import { useRoute } from 'vue-router';
-
-const config = useRuntimeConfig();
-const apiUrl = config.public.API_BASE_URL;
 const route = useRoute();
+const project = await useProject(String(route.params.id));
 
-const project = ref<Portfolio | null>(null);
-const failed = ref(false);
+if (!project.value) {
+    throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true });
+}
 
 useSeoMeta({
-    title: () => project.value ? `${project.value.title} | Shinpei Ohtani` : 'Project | Shinpei Ohtani',
+    title: () => `${project.value?.title} | Shinpei Ohtani`,
     description: () => project.value?.description ?? ''
-});
-
-onMounted(async () => {
-    try {
-        const response = await axios.get<Portfolio>(`${apiUrl}/api/v1/projects/${route.params.id}/`);
-        project.value = response.data;
-    } catch (error) {
-        failed.value = true;
-        console.error('Error fetching project:', error);
-    }
 });
 </script>
 
 <template>
     <template v-if="project">
-        <UnderTitle :eyebrow="project.skill_title || 'Project'" :title="project.title" :lead="project.description"
+        <UnderTitle :eyebrow="project.skill" :title="project.title" :lead="project.description"
             :back="{ to: '/projects', label: 'All projects' }" />
 
         <section class="detail">
             <div class="wrap">
-                <figure v-if="project.big_image" v-reveal class="detail-media reveal">
-                    <NuxtImg format="webp" :src="`${apiUrl}${project.big_image}`" :alt="`${project.title} のスクリーンショット`"
-                        width="1360" height="680" sizes="(max-width: 1360px) 100vw, 1360px" />
+                <figure v-if="project.image" v-reveal class="detail-media reveal">
+                    <img :src="project.image" :alt="`${project.title} のスクリーンショット`" width="800" height="360" decoding="async">
                 </figure>
 
                 <div class="detail-grid">
                     <div v-reveal class="reveal">
                         <dl class="spec">
-                            <div v-if="project.skill_title"><dt>Tech</dt><dd>{{ project.skill_title }}</dd></div>
+                            <div><dt>Tech</dt><dd>{{ project.skill }}</dd></div>
                             <div v-if="project.frontend"><dt>Frontend</dt><dd>{{ project.frontend }}</dd></div>
                             <div v-if="project.backend"><dt>Backend</dt><dd>{{ project.backend }}</dd></div>
+                            <div v-if="project.demo"><dt>URL</dt><dd>{{ project.demo }}</dd></div>
+                            <div v-if="project.github"><dt>GitHub</dt><dd>{{ project.github }}</dd></div>
                         </dl>
+                    </div>
+                    <div v-reveal class="reveal" style="--d:100ms">
+                        <!-- 本文は管理画面（Summernote）で書いた HTML -->
+                        <div v-if="project.content" class="prose" v-html="project.content"></div>
                         <div class="detail-cta">
-                            <a v-if="project.demo_link" :href="project.demo_link" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Visit site <span class="arrow">↗</span></a>
-                            <a v-if="project.github_repo" :href="project.github_repo" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub <span class="arrow">↗</span></a>
+                            <a v-if="project.demo" :href="project.demo" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Visit site <span class="arrow">↗</span></a>
+                            <a v-if="project.github" :href="project.github" target="_blank" rel="noopener noreferrer" :class="['btn', project.demo ? 'btn-ghost' : 'btn-solid']">GitHub <span class="arrow">↗</span></a>
                         </div>
                     </div>
-                    <div v-reveal class="prose reveal" style="--d:100ms" v-html="project.content"></div>
                 </div>
-            </div>
-        </section>
-    </template>
-
-    <template v-else>
-        <UnderTitle eyebrow="Project" :title="failed ? 'Not found' : 'Loading'" :back="{ to: '/projects', label: 'All projects' }" />
-        <section class="detail">
-            <div class="wrap">
-                <p v-if="failed" class="empty">プロジェクトを読み込めませんでした</p>
-                <p v-else class="empty loading" aria-label="読み込み中">Loading project…</p>
             </div>
         </section>
     </template>
