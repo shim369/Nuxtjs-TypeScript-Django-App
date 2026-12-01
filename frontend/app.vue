@@ -1,7 +1,5 @@
 <template>
-  <div class="bg-[#181818]">
-    <NuxtLayout>
-      <NuxtPage />
-    </NuxtLayout>
-  </div>
+  <NuxtLayout>
+    <NuxtPage />
+  </NuxtLayout>
 </template>

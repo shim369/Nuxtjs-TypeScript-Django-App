@@ -1,11 +1,10 @@
 <template>
-    <div class="bg-black-orign">
+    <div>
+        <a href="#main" class="skip">本文へスキップ</a>
         <Header />
-        <div class="max-w-[1440px] mx-auto min-h-screen text-white">
+        <main id="main">
             <slot />
-        </div>
-        <footer class="flex justify-center p-5 text-white">
-            &copy; 2023 My Portfolio
-        </footer>
+        </main>
+        <SiteFooter />
     </div>
 </template>
