@@ -3,58 +3,35 @@ import type { Portfolio } from '@/types/portfolio';
 const config = useRuntimeConfig();
 const apiUrl = config.public.API_BASE_URL;
 
-const props = defineProps<{
-    project: Portfolio
-}>();
+const props = withDefaults(defineProps<{
+    project: Portfolio;
+    index: number;
+    featured?: boolean;
+}>(), { featured: false });
+
+const no = computed(() => String(props.index + 1).padStart(2, '0'));
+const image = computed(() => props.project.big_image || props.project.small_image);
+const label = computed(() => props.project.title.replace(/^Python-/, '').replace(/-/g, ' '));
 </script>
 
 <template>
-    <li v-if="props.project" class="p-5 bg-[#3a3a3a] md:p-10" :key="props.project.id">
-        <h2 class="h2-title">{{ props.project.title }}</h2>
-        <div class="flex flex-col items-start w-full md:flex-row">
-            <NuxtImg format="webp" :src="`${apiUrl}${props.project.small_image}`" :alt="props.project.title"
-                class="w-full md:w-1/4 h-auto max-h-[300px] object-contain mt-10 md:mt-0" width="300" height="300"
-                sizes="(max-width: 768px) 100vw, 300px" />
-            <div class="w-full md:w-3/4 ml-0 mt-10 md:ml-5 md:mt-0">
-                <table class="w-full border-separate mb-3">
-                    <tbody>
-                        <tr>
-                            <th class="bg-[#2b2a2a] p-5 w-[20%]">TECH</th>
-                            <td class="bg-[#2b2a2a] p-5 break-all">
-                                <ul class="flex">
-                                    <li key="tech" class="mr-2">{{ props.project.skill_title }}
-                                    </li>
-                                </ul>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th class="bg-[#2b2a2a] p-5">URL</th>
-                            <td class="bg-[#2b2a2a] p-5 break-all">
-                                <a :href="props.project.demo_link" target="_blank" rel="noopener noreferrer"
-                                    class="underline hover:no-underline">
-                                    {{ props.project.demo_link }}
-                                </a>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th class="bg-[#2b2a2a] p-5">GitHub</th>
-                            <td class="bg-[#2b2a2a] p-5 break-all">
-                                <a :href="props.project.github_repo" target="_blank" rel="noopener noreferrer"
-                                    class="underline hover:no-underline">
-                                    {{ props.project.github_repo }}
-                                </a>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-                <!-- <p class="mt-5 mb-5 ml-[2px] md:mt-0">{{ props.project.description }}</p> -->
-                <div class="space-x-4 flex justify-end">
-                    <NuxtLink v-bind:to="'/projects/' + props.project.id" class="btn-red-rounded">Detail</NuxtLink>
-                </div>
+    <li v-reveal :class="['work', 'reveal', { featured: props.featured }]" :style="{ '--d': `${(props.index % 3) * 100}ms` }">
+        <NuxtLink :to="`/projects/${props.project.id}`" :aria-label="`${props.project.title} の詳細を見る`">
+            <div class="thumb">
+                <NuxtImg v-if="image" format="webp" :src="`${apiUrl}${image}`"
+                    :alt="`${props.project.title} のスクリーンショット`" width="800" height="400" loading="lazy"
+                    sizes="(max-width: 800px) 100vw, 800px" />
+                <div v-else class="cover"><div><small>{{ props.project.skill_title }}</small><b>{{ label }}</b></div></div>
+                <span class="chip">{{ props.project.skill_title }}</span>
+                <span class="go">↗</span>
             </div>
-        </div>
-    </li>
-    <li v-else class="flex justify-center items-center w-full h-screen" aria-label="読み込み中">
-        <div class="animate-spin h-10 w-10 border-4 border-[#E01A00] rounded-full border-t-transparent"></div>
+            <div class="work-body">
+                <div>
+                    <h3>{{ props.project.title }}</h3>
+                    <p>{{ props.project.description }}</p>
+                </div>
+                <span class="idx">{{ no }}</span>
+            </div>
+        </NuxtLink>
     </li>
 </template>

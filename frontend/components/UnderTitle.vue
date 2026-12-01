@@ -1,11 +1,21 @@
 <script setup lang="ts">
-const props = defineProps({
-    under_h1: String
-});
+const props = defineProps<{
+    eyebrow: string;
+    title: string;
+    em?: string;
+    lead?: string;
+    back?: { to: string; label: string };
+}>();
 </script>
 
 <template>
-    <div class="py-20 px-5 bg-[#1a1a1a] text-center">
-        <h1 class="h1-title text-3xl md:text-4xl">{{ props.under_h1 }}</h1>
-    </div>
+    <section class="page-hero">
+        <div class="glow"></div><div class="lines"></div>
+        <div class="wrap">
+            <NuxtLink v-if="props.back" :to="props.back.to" class="back">← {{ props.back.label }}</NuxtLink>
+            <p class="eyebrow">{{ props.eyebrow }}</p>
+            <h1>{{ props.title }}<template v-if="props.em"><br><em>{{ props.em }}</em></template></h1>
+            <p v-if="props.lead" class="lead">{{ props.lead }}</p>
+        </div>
+    </section>
 </template>
