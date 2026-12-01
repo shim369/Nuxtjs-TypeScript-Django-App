@@ -35,7 +35,8 @@ DEBUG = env.bool('DEBUG')
 #     'https://nuxt-django-portfolio.vercel.app',
 # ]
 
-ALLOWED_HOSTS = ['127.0.0.1','nuxt-django-api.com']
+# 設置先のドメインは .env の ALLOWED_HOSTS（カンマ区切り）で指定する
+ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['127.0.0.1', 'localhost', 'nuxt-django-api.com'])
 
 USER_CREATE_PASSWORD_RETYPE = False
 
@@ -56,9 +57,8 @@ INSTALLED_APPS = [
     'django_summernote',
 ]
 
-CSRF_TRUSTED_ORIGINS = [
-    'https://nuxt-django-api.com',
-]
+# 管理画面にログインするときに必要。https:// から書く（カンマ区切り）
+CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS', default=['https://nuxt-django-api.com'])
 
 CORS_ALLOW_ALL_ORIGINS = True
 
@@ -67,7 +67,8 @@ CORS_ORIGIN_WHITELIST = [
 ]
 
 SUMMERNOTE_THEME = 'bs4'
-X_FRAME_OPTOPNS = 'SAMEORIGIN'
+# Summernote のエディタは iframe で開くため、同じオリジンからの埋め込みを許可する
+X_FRAME_OPTIONS = 'SAMEORIGIN'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

@@ -1,4 +1,5 @@
 from rest_framework import status, authentication, permissions
+from django.shortcuts import get_object_or_404
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
@@ -37,7 +38,7 @@ class AllProjectsView(APIView):
 
 class ProjectsDetailView(APIView):
     def get(self, request, pk, format=None):
-        project = Project.objects.get(pk=pk)
+        project = get_object_or_404(Project, pk=pk)
         serializer = ProjectDetailSerializer(project)
 
         return Response(serializer.data)
