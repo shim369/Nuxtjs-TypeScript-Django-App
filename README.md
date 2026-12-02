@@ -8,14 +8,14 @@ Site: https://nuxt-django-portfolio.vercel.app
 |---|---|
 | ![Top page](docs/screenshot-home.png) | ![Latest projects](docs/screenshot-works.png) |
 
-A portfolio site with a Nuxt 3 (TypeScript) frontend and a Django REST Framework API.
+A portfolio site with a Nuxt 4 (TypeScript) frontend and a Django REST Framework API.
 Projects and skills are managed in the Django admin, and the site lists them with keyword search and skill filters.
-When `API_BASE_URL` is not set, or the API cannot be reached, the site shows the fixed data in `frontend/data/projects.ts` instead, so the frontend also runs on its own.
+When `API_BASE_URL` is not set, or the API cannot be reached, the site shows the fixed data in `frontend/app/data/projects.ts` instead, so the frontend also runs on its own.
 The frontend and backend live together in this repository under `frontend/` and `backend/`.
 
 | | Stack |
 |---|---|
-| frontend | Nuxt 3 (SSR) / Vue 3 / TypeScript |
+| frontend | Nuxt 4 (SSR) / Vue 3.5 / TypeScript / @nuxt/fonts |
 | backend | Python 3.15 (uv) / Django 6 / Django REST Framework / djoser (token auth) / django-summernote / PostgreSQL |
 | Deployment | Vercel (frontend) / gunicorn (backend) |
 
@@ -67,7 +67,7 @@ yarn install
 yarn dev   # http://localhost:3000
 ```
 
-The fixed data (used when the API is unavailable) is in `frontend/data/projects.ts`, and its screenshots are in `frontend/public/works/`.
+The fixed data (used when the API is unavailable) is in `frontend/app/data/projects.ts`, and its screenshots are in `frontend/public/works/`.
 
 ## Deployment
 

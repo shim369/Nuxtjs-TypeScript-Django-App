@@ -8,14 +8,14 @@
 |---|---|
 | ![トップページ](docs/screenshot-home.png) | ![最新の制作物](docs/screenshot-works.png) |
 
-Nuxt 3(TypeScript)のフロントエンドと、Django REST Framework の API で作ったポートフォリオサイトです。
+Nuxt 4(TypeScript)のフロントエンドと、Django REST Framework の API で作ったポートフォリオサイトです。
 制作物とスキルは Django の管理画面で管理し、サイトではキーワード検索とスキルでの絞り込みができる一覧として表示します。
-`API_BASE_URL` を設定していないときや API に届かないときは、`frontend/data/projects.ts` の固定データを表示するので、frontend だけでも動きます。
+`API_BASE_URL` を設定していないときや API に届かないときは、`frontend/app/data/projects.ts` の固定データを表示するので、frontend だけでも動きます。
 1つのリポジトリに `frontend/` と `backend/` を置いています。
 
 | | 技術 |
 |---|---|
-| frontend | Nuxt 3(SSR)/ Vue 3 / TypeScript |
+| frontend | Nuxt 4(SSR)/ Vue 3.5 / TypeScript / @nuxt/fonts |
 | backend | Python 3.15(uv)/ Django 6 / Django REST Framework / djoser(トークン認証)/ django-summernote / PostgreSQL |
 | デプロイ | Vercel(frontend)/ gunicorn(backend) |
 
@@ -67,7 +67,7 @@ yarn install
 yarn dev   # http://localhost:3000
 ```
 
-API に届かないときに表示する固定データは `frontend/data/projects.ts`、そのスクリーンショットは `frontend/public/works/` にあります。
+API に届かないときに表示する固定データは `frontend/app/data/projects.ts`、そのスクリーンショットは `frontend/public/works/` にあります。
 
 ## デプロイ
 
