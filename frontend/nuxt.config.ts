@@ -1,5 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  compatibilityDate: '2026-12-01',
   ssr: true,
   runtimeConfig: {
     public: {
@@ -23,22 +24,20 @@ export default defineNuxtConfig({
   },
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
-  postcss: {
-    plugins: {
-      tailwindcss: {},
-      autoprefixer: {},
-    },
-  },
-  googleFonts: {
-    families: {
-      'Instrument Serif': { wght: [400], ital: [400] },
-      Inter: [300, 400, 500, 600],
-      'JetBrains Mono': [400, 500],
-      'Noto Sans JP': [400, 500, 700],
-    },
-    display: 'swap',
-  },
   modules: [
-    '@nuxtjs/google-fonts',
+    '@nuxt/fonts',
   ],
+  // CSS ではカスタムプロパティ経由で指定しているため、使うフォントをここで明示して読み込む
+  fonts: {
+    defaults: {
+      weights: [400],
+      styles: ['normal'],
+    },
+    families: [
+      { name: 'Instrument Serif', provider: 'google', weights: [400], styles: ['normal', 'italic'], global: true },
+      { name: 'Inter', provider: 'google', weights: [300, 400, 500, 600], global: true },
+      { name: 'JetBrains Mono', provider: 'google', weights: [400, 500], global: true },
+      { name: 'Noto Sans JP', provider: 'google', weights: [400, 500, 700], global: true },
+    ],
+  },
 })
