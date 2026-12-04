@@ -69,7 +69,7 @@ useSeoMeta({
             </div>
 
             <p class="count" aria-live="polite">{{ filtered.length }} projects</p>
-            <ul class="works-grid">
+            <ul class="works-grid list-grid">
                 <li v-if="!filtered.length" class="empty">該当するプロジェクトはありません</li>
                 <Project v-for="(project, i) in filtered" :key="project.id" :project="project" :index="i" />
             </ul>
