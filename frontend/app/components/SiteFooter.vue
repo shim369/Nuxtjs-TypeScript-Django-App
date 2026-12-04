@@ -4,15 +4,22 @@ const year = new Date().getFullYear();
 
 <template>
     <footer>
-        <div class="wrap foot">
-            <div><b>Shinpei Ohtani</b><small>Web Engineer / System Engineer</small></div>
-            <ul>
-                <li><NuxtLink to="/">Home</NuxtLink></li>
-                <li><NuxtLink to="/projects">Projects</NuxtLink></li>
-                <li><a href="https://github.com/shim369" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
-                <li><a href="https://astro-microcms-blogs.vercel.app/" target="_blank" rel="noopener noreferrer">Tech Blog ↗</a></li>
-            </ul>
+        <div class="glowfoot"></div>
+        <div class="wrap">
+            <p v-reveal class="foot-big rv">Shinpei<br><em class="grad-text">Ohtani</em></p>
+            <div class="foot-row">
+                <div>
+                    <p style="color:var(--paper);font-size:14px">Web Engineer / System Engineer</p>
+                    <p class="mono" style="margin-top:8px">&copy; {{ year }} Shinpei Ohtani</p>
+                </div>
+                <nav aria-label="フッターナビゲーション">
+                    <NuxtLink to="/">Home</NuxtLink>
+                    <NuxtLink to="/projects">Projects</NuxtLink>
+                    <a href="https://github.com/shim369" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    <a href="https://astro-microcms-blogs.vercel.app/" target="_blank" rel="noopener noreferrer">Tech Blog ↗</a>
+                </nav>
+                <p class="mono">Nuxt / TypeScript / Django</p>
+            </div>
         </div>
-        <div class="wrap copy"><span>&copy; {{ year }} Shinpei Ohtani</span><span>Nuxt / TypeScript / Django</span></div>
     </footer>
 </template>
