@@ -1,0 +1,28 @@
+// すりガラスの背景
+@mixin glass($blur: 8px, $extra: null) {
+  backdrop-filter: blur($blur) $extra;
+  -webkit-backdrop-filter: blur($blur) $extra;
+}
+
+// 等幅・大文字の小さいラベル
+@mixin mono-label($size: 10px, $tracking: .28em) {
+  font-family: var(--mono);
+  font-size: $size;
+  letter-spacing: $tracking;
+  text-transform: uppercase;
+}
+
+// 縦のガイド線（ヒーロー用）
+@mixin guide-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(90deg, rgba(236, 235, 229, .05) 0 1px, transparent 1px 120px);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 90%);
+  mask-image: linear-gradient(to bottom, #000, transparent 90%);
+}
+
+// フィルム粒子のノイズ画像
+@mixin noise($size: 180, $freq: .85, $octaves: 3) {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='#{$size}' height='#{$size}'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='#{$freq}' numOctaves='#{$octaves}' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}

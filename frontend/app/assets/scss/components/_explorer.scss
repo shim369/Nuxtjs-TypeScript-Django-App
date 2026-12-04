@@ -1,0 +1,296 @@
+@use '../abstracts' as *;
+
+// 探索型ナビゲーション（components/Explorer.vue）
+.explorer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  visibility: hidden;
+  pointer-events: none;
+
+  &.open { visibility: visible; pointer-events: auto; }
+}
+
+// 開くボタンの位置から円形に広がる幕
+.ex-curtain {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 3, 3, .88);
+  @include glass(24px);
+  clip-path: circle(0% at var(--ox, 90%) var(--oy, 5%));
+  transition: clip-path 1s var(--ease-io);
+
+  .explorer.open & { clip-path: circle(150% at var(--ox, 90%) var(--oy, 5%)); }
+}
+
+.ex-viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity .6s var(--ease) .1s;
+
+  .explorer.open & { opacity: 1; transition-delay: .45s; }
+  &.dragging { cursor: grabbing; }
+}
+
+.ex-world { position: absolute; left: 0; top: 0; width: 3000px; height: 2000px; will-change: transform; }
+.ex-grid { position: absolute; inset: 0; background-image: radial-gradient(rgba(236, 235, 229, .16) 1px, transparent 1px); background-size: 40px 40px; }
+
+// ノード同士をつなぐ点線
+.ex-links {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+
+  path {
+    fill: none;
+    stroke: rgba(236, 235, 229, .16);
+    stroke-width: 1;
+    stroke-dasharray: 4 6;
+    animation: dash 30s linear infinite;
+  }
+}
+
+@keyframes dash { to { stroke-dashoffset: -400; } }
+
+/* ----- ノード ----- */
+.node {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(.6);
+  opacity: 0;
+  transition: transform 1s var(--ease), opacity 1s var(--ease);
+  transition-delay: calc(.5s + var(--i, 0) * 40ms);
+
+  .explorer.open & { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+
+  a, button { display: block; text-align: left; }
+
+  // ハブ（セクション）
+  &.hub {
+    .n-in {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 40px 56px;
+      text-align: center;
+    }
+
+    // 輪郭のない光のもや
+    .n-orb {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: -1;
+      width: 380px;
+      height: 300px;
+      margin: -150px 0 0 -190px;
+      border-radius: 50%;
+      pointer-events: none;
+      background:
+        radial-gradient(closest-side at 42% 45%, var(--a), transparent),
+        radial-gradient(closest-side at 62% 58%, var(--b), transparent);
+      filter: blur(46px);
+      opacity: .42;
+      mix-blend-mode: screen;
+      transition: opacity 1s var(--ease);
+      animation: haze 9s ease-in-out infinite;
+      animation-delay: calc(var(--i, 0) * -1.7s);
+    }
+
+    &:hover .n-orb { opacity: .75; }
+
+    .n-title {
+      font-family: var(--serif);
+      font-size: 60px;
+      line-height: 1;
+      letter-spacing: -.02em;
+      transition: letter-spacing .8s var(--ease);
+
+      em { font-style: italic; }
+    }
+
+    &:hover .n-title { letter-spacing: .01em; }
+
+    .n-no {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .3em;
+      color: rgba(236, 235, 229, .6);
+
+      &::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 12px 2px var(--a); }
+    }
+  }
+
+  // 作品カード
+  &.card {
+    .n-in {
+      width: 260px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(10, 10, 10, .75);
+      @include glass(10px);
+      transition: border-color .5s, transform .6s var(--ease);
+    }
+
+    &:hover .n-in { border-color: rgba(236, 235, 229, .4); transform: translateY(-6px) rotate(-1deg); }
+
+    .n-thumb {
+      height: 130px;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      background: #111;
+
+      img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+      .cover::before { inset: -40%; }
+    }
+
+    h4 { margin-top: 12px; font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.1; }
+    small { display: block; margin-top: 6px; @include mono-label(9px, .24em); color: var(--mute); }
+  }
+
+  // 小さなタグ
+  &.tag {
+    .n-in {
+      padding: 8px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .16em;
+      color: rgba(236, 235, 229, .85);
+      background: rgba(5, 5, 5, .6);
+      white-space: nowrap;
+      transition: background .4s, color .4s;
+    }
+
+    &:hover .n-in { background: var(--paper); color: var(--ink); }
+  }
+
+  // メモ
+  &.note {
+    .n-in { width: 240px; font-size: 12px; line-height: 1.9; color: var(--mute); }
+    b { display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 9px; font-weight: 400; letter-spacing: .3em; color: var(--paper); }
+  }
+}
+
+@keyframes haze {
+  0%, 100% { transform: scale(1) rotate(0deg) translate(0, 0); }
+  33% { transform: scale(1.12) rotate(8deg) translate(10px, -8px); }
+  66% { transform: scale(.94) rotate(-6deg) translate(-8px, 6px); }
+}
+
+/* ----- 操作 UI ----- */
+.ex-ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s var(--ease);
+
+  .explorer.open & { opacity: 1; transition-delay: .6s; }
+  > * { pointer-events: auto; }
+}
+
+.ex-top {
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  top: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @include mq(md) { left: 24px; right: 24px; top: 18px; }
+}
+
+.ex-hint { @include mono-label(10px, .3em); color: var(--mute); }
+
+.ex-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  @include mono-label(11px, .24em);
+  background: rgba(5, 5, 5, .6);
+  transition: background .4s, color .4s;
+
+  &:hover { background: var(--paper); color: var(--ink); }
+}
+
+// セクションへ飛ぶボタン
+.ex-jump {
+  position: absolute;
+  left: 48px;
+  bottom: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  button {
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    @include mono-label(10px, .2em);
+    color: var(--mute);
+    background: rgba(5, 5, 5, .6);
+    transition: all .4s;
+
+    &:hover { color: var(--paper); border-color: rgba(236, 235, 229, .4); }
+  }
+
+  @include mq(md) { left: 24px; right: 24px; bottom: 24px; }
+}
+
+.minimap {
+  position: absolute;
+  right: 48px;
+  bottom: 40px;
+  width: 180px;
+  height: 120px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(5, 5, 5, .7);
+  overflow: hidden;
+  cursor: pointer;
+
+  i {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    margin: -2.5px 0 0 -2.5px;
+    border-radius: 50%;
+    background: rgba(236, 235, 229, .5);
+
+    &.h { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; background: linear-gradient(135deg, var(--c1), var(--c2)); }
+  }
+
+  // いま見えている範囲
+  .vp { position: absolute; border: 1px solid var(--paper); border-radius: 2px; background: rgba(236, 235, 229, .06); }
+
+  @include mq(md) { display: none; }
+}
+
+.coords {
+  position: absolute;
+  right: 48px;
+  bottom: 172px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: var(--mute);
+
+  @include mq(md) { display: none; }
+}

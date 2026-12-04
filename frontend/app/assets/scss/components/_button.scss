@@ -1,0 +1,49 @@
+// 丸いボタン。ホバーで下から色が満ちる
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 30px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color .6s var(--ease), border-color .6s var(--ease);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--paper);
+    transform: translateY(101%);
+    transition: transform .6s var(--ease);
+  }
+
+  &:hover {
+    color: var(--ink);
+    border-color: var(--paper);
+
+    &::before { transform: none; }
+  }
+
+  .arrow { display: inline-block; transition: transform .5s var(--ease); }
+  &:hover .arrow { transform: translateX(4px); }
+}
+
+// 塗りのボタン。ホバーでグラデーションに
+.btn-solid {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+
+  &::before { background: linear-gradient(100deg, var(--c1), var(--c2), var(--c3)); }
+
+  &:hover { color: #fff; border-color: transparent; }
+}

@@ -1,0 +1,42 @@
+@use '../abstracts' as *;
+
+// 下層ページのヒーロー（components/UnderTitle.vue）
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 200px 0 112px;
+  isolation: isolate;
+
+  .lines { @include guide-lines; }
+  .wrap { position: relative; }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(3.6rem, 10vw, 10rem);
+    line-height: .9;
+    letter-spacing: -.02em;
+    margin-top: 28px;
+    word-break: break-word;
+
+    em { font-style: italic; }
+  }
+
+  .lead { max-width: 56ch; margin-top: 40px; font-size: 15px; line-height: 1.95; color: rgba(236, 235, 229, .75); }
+
+  @include mq(md) { padding: 150px 0 80px; }
+}
+
+// 戻るリンク
+.back {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  @include mono-label(11px, .22em);
+  color: var(--mute);
+  transition: color .3s;
+
+  &:hover { color: var(--paper); }
+}

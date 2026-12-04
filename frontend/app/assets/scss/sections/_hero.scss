@@ -1,0 +1,128 @@
+@use '../abstracts' as *;
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 176px 0 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+
+  .lines { @include guide-lines; }
+
+  h1 {
+    font-family: "Archivo", var(--sans);
+    font-stretch: 125%;
+    font-variation-settings: "wdth" 125;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(3rem, 8.4vw, 9.4rem);
+    line-height: .9;
+    letter-spacing: -.005em;
+    margin-top: 32px;
+
+    .mask { padding-bottom: .04em; }
+  }
+
+  @include mq(md) {
+    padding: 140px 0 72px;
+
+    h1 { font-size: clamp(2.2rem, 10.4vw, 5rem); }
+  }
+}
+
+.hero-inner { position: relative; width: 100%; }
+
+// 見出しの「Digital」「Systems」のグラデーション
+.g-digital,
+.g-systems {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% 100%;
+  animation: sheen 10s ease-in-out infinite alternate;
+}
+
+.g-digital { background-image: linear-gradient(90deg, #fff 0%, #fff 22%, #b9a6ff 55%, var(--c1) 85%, var(--c2) 100%); }
+.g-systems { background-image: linear-gradient(90deg, var(--c1) 0%, var(--c2) 45%, var(--c3) 85%, var(--c2) 100%); }
+
+@keyframes sheen {
+  0% { background-position: 0 0; }
+  100% { background-position: 30% 0; }
+}
+
+// 背景の大きな輪郭文字「WEB」
+.hero-ghost {
+  position: absolute;
+  left: -3vw;
+  top: 26vh;
+  font-family: "Archivo", var(--sans);
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-weight: 900;
+  font-size: clamp(10rem, 34vw, 38rem);
+  line-height: .8;
+  letter-spacing: -.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(236, 235, 229, .1);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 64px;
+  margin-top: 64px;
+  max-width: 920px;
+
+  .label { @include mono-label(11px, .28em); color: var(--mute); }
+  .name { font-family: var(--serif); font-size: 30px; letter-spacing: -.02em; margin-top: 12px; line-height: 1.2; }
+  .role { font-size: 14px; color: var(--mute); margin-top: 4px; }
+  .lead { max-width: 56ch; font-size: 15px; line-height: 1.95; color: rgba(236, 235, 229, .75); }
+
+  @include mq(md) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 40px;
+
+    > * { min-width: 0; }
+  }
+}
+
+.hero-cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 48px; }
+
+// 右下の「SCROLL」
+.scroll-cue {
+  position: absolute;
+  right: 48px;
+  bottom: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: var(--mute);
+  writing-mode: vertical-rl;
+
+  i {
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(var(--paper), transparent);
+    transform-origin: top;
+    animation: cue 2.2s var(--ease-io) infinite;
+  }
+
+  @include mq(md) { display: none; }
+}
+
+@keyframes cue {
+  0% { transform: scaleY(0); }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}

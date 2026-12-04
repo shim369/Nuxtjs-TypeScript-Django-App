@@ -1,0 +1,29 @@
+// スクロール出現（v-reveal が .in を付ける）。JS が無効なら隠さない
+.js .rv {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.2s var(--ease), transform 1.2s var(--ease);
+  transition-delay: var(--d, 0ms);
+
+  &.in { opacity: 1; transform: none; }
+}
+
+// 文字が下からせり上がるマスク
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: .08em;
+
+  > span { display: inline-block; }
+}
+
+.js {
+  .mask > span {
+    transform: translateY(110%);
+    transition: transform 1.4s var(--ease);
+    transition-delay: var(--d, 0ms);
+  }
+
+  .in .mask > span,
+  .mask.in > span { transform: none; }
+}

@@ -1,0 +1,13 @@
+@use 'sass:map';
+
+// ブレークポイント。@include mq(md) { ... } のように使う
+$breakpoints: (
+  lg: 1024px, // タブレット：作品を 2 列に
+  md: 860px,  // スマホ：1 カラム、ヘッダーのリンクを隠す
+);
+
+@mixin mq($key) {
+  @media (max-width: map.get($breakpoints, $key)) {
+    @content;
+  }
+}

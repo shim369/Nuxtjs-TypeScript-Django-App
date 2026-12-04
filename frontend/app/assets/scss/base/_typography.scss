@@ -1,0 +1,37 @@
+@use '../abstracts' as *;
+
+// 「01 — About」のような小見出し
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  @include mono-label(11px, .3em);
+  color: var(--mute);
+
+  &::before { content: ""; width: 36px; height: 1px; background: currentColor; }
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(4rem, 8vw, 7rem);
+  line-height: .92;
+  letter-spacing: -.02em;
+  font-weight: 400;
+  margin-top: 28px;
+
+  em { font-style: italic; }
+}
+
+// 流れるグラデーション文字
+.grad-text {
+  background: linear-gradient(100deg, var(--c1), var(--c2) 25%, var(--c3) 50%, var(--c2) 75%, var(--c1));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hue 8s linear infinite;
+}
+
+@keyframes hue {
+  to { background-position: -200% 0; }
+}

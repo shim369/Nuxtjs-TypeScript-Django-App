@@ -1,0 +1,78 @@
+@use '../abstracts' as *;
+
+// スクロール連動の多層パララックス（Read → Fix → Improve）
+.depth { position: relative; height: 320vh; }
+
+.depth-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.depth-layer { position: absolute; inset: 0; display: grid; place-items: center; will-change: transform; }
+
+.depth-word { font-family: var(--serif); font-weight: 400; line-height: .85; letter-spacing: -.04em; white-space: nowrap; user-select: none; }
+
+// 奥：輪郭だけの大きな文字
+.dw-back {
+  font-size: clamp(10rem, 30vw, 34rem);
+  font-style: italic;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(236, 235, 229, .12);
+}
+
+// 中：切り替わる単語
+.dw-mid { font-size: clamp(5rem, 13vw, 15rem); }
+
+// 手前：説明
+.dw-front {
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-family: var(--mono);
+  letter-spacing: .4em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.depth-orb { position: absolute; border-radius: 50%; filter: blur(60px); mix-blend-mode: screen; will-change: transform; }
+
+.depth-chips { position: absolute; inset: 0; }
+
+.depth-chip {
+  position: absolute;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  @include mono-label(11px, .2em);
+  color: rgba(236, 235, 229, .8);
+  background: rgba(5, 5, 5, .45);
+  @include glass(8px);
+  will-change: transform;
+}
+
+.depth-progress {
+  position: absolute;
+  left: 48px;
+  bottom: 48px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: var(--mute);
+
+  i {
+    position: relative;
+    width: 160px;
+    height: 1px;
+    background: var(--line);
+    overflow: hidden;
+
+    &::after { content: ""; position: absolute; inset: 0; background: var(--paper); transform: scaleX(var(--p, 0)); transform-origin: left; }
+  }
+
+  @include mq(md) { left: 24px; }
+}

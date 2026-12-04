@@ -1,0 +1,15 @@
+// 本文へスキップ
+.skip {
+  position: fixed;
+  left: 16px;
+  top: -60px;
+  z-index: 999;
+  padding: 10px 16px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 999px;
+  font-size: 12px;
+  transition: top .3s var(--ease);
+
+  &:focus { top: 16px; }
+}

@@ -1,0 +1,44 @@
+@use '../abstracts' as *;
+
+.stats {
+  padding: 128px 0;
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-block: 1px solid var(--line);
+    background: rgba(5, 5, 5, .35);
+    @include glass(6px);
+
+    @include mq(md) { grid-template-columns: 1fr 1fr; }
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 40px 32px;
+
+  + .stat { border-left: 1px solid var(--line); }
+
+  // 数字を上、説明を下に（dl の順序は dt → dd のまま）
+  dd {
+    order: 1;
+    font-family: var(--serif);
+    font-size: clamp(4.5rem, 8vw, 6.4rem);
+    line-height: 1;
+    letter-spacing: -.02em;
+
+    em { font-style: italic; color: var(--mute); }
+  }
+
+  dt { order: 2; max-width: 22ch; font-size: 13px; line-height: 1.7; color: var(--mute); }
+
+  @include mq(md) {
+    padding: 28px 20px;
+
+    &:nth-child(3) { border-left: 0; }
+    &:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  }
+}

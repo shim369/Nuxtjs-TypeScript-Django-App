@@ -1,0 +1,99 @@
+@use '../abstracts' as *;
+
+// 一覧ページ（pages/projects/index.vue）
+.list-section {
+  position: relative;
+  padding: 120px 0 160px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 96px;
+
+  @include mq(md) { padding: 80px 0 112px; }
+}
+
+// 検索と絞り込み
+.filter {
+  display: grid;
+  grid-template-columns: .42fr 1fr;
+  gap: 56px;
+  align-items: start;
+  margin-bottom: 80px;
+
+  @include mq(lg) { grid-template-columns: 1fr; gap: 40px; }
+}
+
+.filter-label { @include mono-label(10px, .28em); color: var(--mute); font-weight: 400; margin-bottom: 16px; }
+
+.search {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  transition: border-color .4s var(--ease);
+
+  &:focus-within { border-color: var(--paper); }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 0;
+    border: 0;
+    background: none;
+    color: var(--paper);
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+
+    &::placeholder { color: var(--mute); }
+    &::-webkit-search-cancel-button { filter: invert(1); }
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+
+    svg { width: 20px; height: 20px; }
+  }
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.tag {
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  @include mono-label(11px, .2em);
+  color: rgba(236, 235, 229, .75);
+  transition: all .4s var(--ease);
+
+  &:hover { border-color: var(--paper); color: var(--paper); }
+  &[aria-pressed="true"] { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+}
+
+.count { margin-bottom: 40px; @include mono-label(11px, .22em); color: var(--mute); }
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 64px 0;
+  border-block: 1px solid var(--line);
+  text-align: center;
+  @include mono-label(11px, .25em);
+  color: var(--mute);
+}
+
+// 一覧は互い違いにせず 2 列で並べる
+.works-grid.list-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 96px 32px;
+
+  .work:nth-child(n) {
+    grid-column: auto;
+    margin-top: 0;
+
+    .thumb { aspect-ratio: 16 / 10; }
+    h3 { font-size: clamp(2rem, 3vw, 2.6rem); }
+  }
+
+  @include mq(md) { grid-template-columns: 1fr; gap: 72px; }
+}

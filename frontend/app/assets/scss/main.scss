@@ -1,0 +1,14 @@
+// スタイルの入口。デザイン: nuxt-django-portfolio-highlevel.html
+//
+// abstracts/  変数・mixin（CSS は出力しない）
+// base/       変数・リセット・背景・文字・出現アニメーション
+// components/ 複数のページで使う部品
+// sections/   トップページの各セクション
+// pages/      下層ページ
+// utilities/  最後に上書きするもの
+
+@use 'base';
+@use 'components';
+@use 'sections';
+@use 'pages';
+@use 'utilities';

@@ -1,0 +1,21 @@
+:root {
+  // 色
+  --ink: #050505;
+  --panel: #0c0c0c;
+  --paper: #ecebe5;
+  --mute: #8b8b86;
+  --line: rgba(236, 235, 229, .12);
+  // アクセント（紫・ピンク・オレンジ）
+  --c1: #6d3cff;
+  --c2: #ff3d8b;
+  --c3: #ff7a2f;
+  // イージング
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-io: cubic-bezier(.76, 0, .24, 1);
+  // フォント
+  --serif: "Instrument Serif", "Noto Serif JP", "Times New Roman", serif;
+  --sans: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  // レイアウト
+  --max: 1360px;
+}

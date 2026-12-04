@@ -1,0 +1,53 @@
+@use '../abstracts' as *;
+
+// 多色ノイズグラデーション（WebGL 背景）
+#gl {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 1.2s var(--ease);
+}
+
+// WebGL が使えないときの代わり
+.gl-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: none;
+  background:
+    radial-gradient(40% 50% at 20% 30%, rgba(109, 60, 255, .55), transparent 70%),
+    radial-gradient(35% 45% at 75% 25%, rgba(255, 61, 139, .45), transparent 70%),
+    radial-gradient(40% 40% at 60% 75%, rgba(255, 122, 47, .35), transparent 70%);
+  filter: blur(40px);
+
+  .no-gl & { display: block; }
+}
+
+// フィルム粒子
+body::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  pointer-events: none;
+  opacity: .09;
+  mix-blend-mode: overlay;
+  animation: grain 1s steps(6) infinite;
+  @include noise(180, .85, 3);
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+// 本文は背景より手前
+main, footer { position: relative; z-index: 1; }

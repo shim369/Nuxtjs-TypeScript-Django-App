@@ -1,0 +1,46 @@
+// カスタムカーソル（components/CustomCursor.vue）
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 300;
+  pointer-events: none;
+  mix-blend-mode: difference;
+
+  .dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  .ring {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .6);
+    display: grid;
+    place-items: center;
+    transition: width .5s var(--ease), height .5s var(--ease), margin .5s var(--ease), background .5s, border-color .5s;
+
+    span { font-family: var(--mono); font-size: 9px; letter-spacing: .2em; color: #000; opacity: 0; transition: opacity .3s; }
+  }
+
+  // リンクの上では大きくなって文字を出す
+  &.big .ring {
+    width: 88px;
+    height: 88px;
+    margin: -44px 0 0 -44px;
+    background: #fff;
+    border-color: #fff;
+
+    span { opacity: 1; }
+  }
+
+  // タッチ端末では出さない
+  @media (hover: none), (pointer: coarse) { display: none; }
+}

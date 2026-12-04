@@ -1,0 +1,104 @@
+@use '../abstracts' as *;
+
+.skills {
+  position: relative;
+  padding: 160px 0;
+  background: var(--ink);
+}
+
+.skills-head {
+  display: grid;
+  grid-template-columns: 1fr .8fr;
+  gap: 32px;
+  align-items: end;
+  margin-bottom: 80px;
+
+  p { max-width: 28rem; line-height: 2; color: var(--mute); }
+
+  @include mq(md) { grid-template-columns: 1fr; }
+}
+
+.skill-list { border-top: 1px solid var(--line); }
+
+.skill {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 1.6fr 140px;
+  gap: 40px;
+  align-items: center;
+  padding: 30px 16px;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  isolation: isolate;
+
+  // ホバーで左から伸びる帯
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(109, 60, 255, .18), rgba(255, 61, 139, .12), rgba(255, 122, 47, .06), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .8s var(--ease);
+  }
+
+  &:hover::before { transform: scaleX(1); }
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.9rem, 2.6vw, 2.3rem);
+    letter-spacing: -.02em;
+    transition: transform .6s var(--ease);
+
+    // 「now」バッジ
+    span {
+      @include mono-label(9px, .2em);
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(100deg, var(--c1), var(--c2));
+    }
+  }
+
+  &:hover h3 { transform: translateX(10px); }
+
+  p { font-size: 14px; line-height: 2; color: var(--mute); }
+
+  // 年数とバー
+  .yr { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  time { font-family: var(--mono); font-size: 13px; letter-spacing: .06em; }
+
+  .bar {
+    width: 100%;
+    height: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+
+    i {
+      display: block;
+      height: 100%;
+      width: var(--w);
+      background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 1.6s var(--ease) .2s;
+    }
+  }
+
+  // 画面に入ったらバーが伸びる
+  &.in .bar i { transform: scaleX(1); }
+
+  @include mq(md) {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 24px 8px;
+
+    .yr { align-items: flex-start; }
+  }
+}

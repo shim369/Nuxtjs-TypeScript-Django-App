@@ -1,0 +1,9 @@
+@use '../abstracts' as *;
+
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 48px;
+
+  @include mq(md) { padding: 0 24px; }
+}
