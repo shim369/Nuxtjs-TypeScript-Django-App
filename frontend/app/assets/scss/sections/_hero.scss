@@ -13,11 +13,7 @@
   .lines { @include guide-lines; }
 
   h1 {
-    font-family: "Archivo", var(--sans);
-    font-stretch: 125%;
-    font-variation-settings: "wdth" 125;
-    font-weight: 900;
-    text-transform: uppercase;
+    @include display-wide;
     font-size: clamp(3rem, 8.4vw, 9.4rem);
     line-height: .9;
     letter-spacing: -.005em;
@@ -58,10 +54,7 @@
   position: absolute;
   left: -3vw;
   top: 26vh;
-  font-family: "Archivo", var(--sans);
-  font-stretch: 125%;
-  font-variation-settings: "wdth" 125;
-  font-weight: 900;
+  @include display-wide;
   font-size: clamp(10rem, 34vw, 38rem);
   line-height: .8;
   letter-spacing: -.02em;

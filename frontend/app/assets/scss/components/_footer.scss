@@ -1,3 +1,5 @@
+@use '../abstracts' as *;
+
 footer {
   position: relative;
   overflow: hidden;
@@ -21,12 +23,10 @@ footer {
 
 .foot-big {
   position: relative;
-  font-family: var(--serif);
-  font-size: clamp(4rem, 12vw, 13rem);
-  line-height: .88;
-  letter-spacing: -.03em;
-
-  em { font-style: italic; }
+  @include display-wide;
+  font-size: clamp(3rem, 10vw, 11rem);
+  line-height: .9;
+  letter-spacing: -.01em;
 }
 
 .foot-row {

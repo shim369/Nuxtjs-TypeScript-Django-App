@@ -25,7 +25,12 @@
 }
 
 // 中：切り替わる単語
-.dw-mid { font-size: clamp(5rem, 13vw, 15rem); }
+.dw-mid {
+  @include display-wide;
+  font-size: clamp(2.4rem, 11vw, 12rem); // スマホでも「IMPROVE.」が画面に収まる大きさ
+  line-height: .9;
+  letter-spacing: -.01em;
+}
 
 // 手前：説明
 .dw-front {
