@@ -32,7 +32,7 @@ The frontend and backend live together in this repository under `frontend/` and 
 | Method | Path | Description |
 |---|---|---|
 | GET | `/api/v1/projects/?query=...&skills=1,2` | Projects filtered by title keyword and skill IDs |
-| GET | `/api/v1/projects/newest/` | Newest projects |
+| GET | `/api/v1/projects/newest/` | Newest 5 projects |
 | GET | `/api/v1/projects/skills/` | Skill list |
 | GET | `/api/v1/projects/{id}/` | Project detail |
 
@@ -43,20 +43,21 @@ Projects (title, description, images, demo and GitHub links, stack, rich-text co
 ### backend
 
 Requires [uv](https://docs.astral.sh/uv/). uv installs the Python version in `.python-version` (3.15) and the packages from `uv.lock`.
-Create a PostgreSQL database, then copy `backend/.env.example` to `backend/.env` and fill in the values. When you deploy, add the domain to `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`.
+Create a PostgreSQL database (for local development, e.g. `docker run -d --name portfolio-postgres -e POSTGRES_PASSWORD=... -e POSTGRES_DB=portfolio -p 127.0.0.1:5432:5432 -v portfolio-pgdata:/var/lib/postgresql/data postgres:17`), then copy `backend/.env.example` to `backend/.env` and fill in the values. When you deploy, add the domain to `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`.
 
 ```bash
 cd backend
 uv sync
 uv run python manage.py migrate
 uv run python manage.py superuser   # creates the admin user from SUPERUSER_* in .env
+uv run python manage.py seed_projects   # optional: loads the same projects as the frontend's fixed data (images go to media/)
 uv run python manage.py runserver   # http://127.0.0.1:8000
 ```
 
 In production, run `uv run python manage.py collectstatic --noinput` and start it with `uv run gunicorn portfolio_pj.wsgi`.
 If your host needs a `requirements.txt`, generate one with `uv export --no-hashes --format requirements-txt > requirements.txt`.
 
-Add skills and projects at `http://127.0.0.1:8000/admin/`.
+Add skills and projects at `http://127.0.0.1:8000/admin/`. `seed_projects` leaves the body text (content) empty, so write it there.
 
 ### frontend
 

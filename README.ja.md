@@ -32,7 +32,7 @@ Nuxt 4(TypeScript)のフロントエンドと、Django REST Framework の API �
 | メソッド | パス | 内容 |
 |---|---|---|
 | GET | `/api/v1/projects/?query=...&skills=1,2` | タイトルのキーワードとスキルの ID で絞り込んだ制作物 |
-| GET | `/api/v1/projects/newest/` | 最新の制作物 |
+| GET | `/api/v1/projects/newest/` | 最新の制作物 5 件 |
 | GET | `/api/v1/projects/skills/` | スキルの一覧 |
 | GET | `/api/v1/projects/{id}/` | 制作物の詳細 |
 
@@ -43,20 +43,21 @@ Nuxt 4(TypeScript)のフロントエンドと、Django REST Framework の API �
 ### backend
 
 [uv](https://docs.astral.sh/uv/) を使います。`.python-version` の Python(3.15)と `uv.lock` のパッケージを uv が入れます。
-PostgreSQL にデータベースを作り、`backend/.env.example` を `backend/.env` にコピーして値を書きます。設置するときは、そのドメインを `ALLOWED_HOSTS` と `CSRF_TRUSTED_ORIGINS` に足します。
+PostgreSQL にデータベースを作り（ローカルなら `docker run -d --name portfolio-postgres -e POSTGRES_PASSWORD=... -e POSTGRES_DB=portfolio -p 127.0.0.1:5432:5432 -v portfolio-pgdata:/var/lib/postgresql/data postgres:17` など）、`backend/.env.example` を `backend/.env` にコピーして値を書きます。設置するときは、そのドメインを `ALLOWED_HOSTS` と `CSRF_TRUSTED_ORIGINS` に足します。
 
 ```bash
 cd backend
 uv sync
 uv run python manage.py migrate
 uv run python manage.py superuser   # .env の SUPERUSER_* から管理ユーザーを作る
+uv run python manage.py seed_projects   # 任意。frontend の固定データと同じ制作物を入れる（画像は media/ へ）
 uv run python manage.py runserver   # http://127.0.0.1:8000
 ```
 
 本番では `uv run python manage.py collectstatic --noinput` のあと `uv run gunicorn portfolio_pj.wsgi` で起動します。
 `requirements.txt` が必要な設置先では `uv export --no-hashes --format requirements-txt > requirements.txt` で作れます。
 
-`http://127.0.0.1:8000/admin/` からスキルと制作物を追加します。
+`http://127.0.0.1:8000/admin/` からスキルと制作物を追加します。`seed_projects` で入れた制作物は本文（content）が空なので、ここで書きます。
 
 ### frontend
 
