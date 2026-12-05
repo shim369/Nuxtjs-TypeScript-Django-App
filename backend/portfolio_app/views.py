@@ -15,7 +15,7 @@ class SkillsView(APIView):
     
 class NewestProjectsView(APIView):
     def get(self, request, format=None):
-        projects = Project.objects.all()[0:4]
+        projects = Project.objects.all()[0:5]
         serializer = ProjectSerializer(projects, many=True)
 
         return Response(serializer.data)
